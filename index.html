@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehak — Interactive Creative Studio</title>
+
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient studio grid & color glows -->
+  <div class="studio-backdrop" aria-hidden="true"></div>
+
+  <main class="studio-canvas">
+    <!-- Left Column: Identity, Prominent Portrait & Concept Note -->
+    <section class="studio-identity" aria-label="Studio Introduction">
+      <div class="studio-badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span>CS CRP // HOMEWORK 8 STUDIO</span>
+      </div>
+
+      <h1 class="studio-title">
+        Hello, I’m <span class="accent-coral">Mehak</span>.<br />
+        Welcome to my <span class="accent-mint">Creative Studio</span>.
+      </h1>
+
+      <!-- Prominent Animated Girl Avatar -->
+      <div class="portrait-stage">
+        <figure class="portrait-frame"
+          style="display: grid; place-items: center; background: linear-gradient(145deg, #282a2e 0%, #1d1e21 100%);">
+          <svg viewBox="0 0 220 260" width="100%" height="100%" role="img" aria-label="Animated girl student avatar">
+            <defs>
+              <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF725E" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#A8E6CF" stop-opacity="0.18" />
+              </linearGradient>
+            </defs>
+            <rect width="220" height="260" fill="url(#bgGlow)" />
+            <!-- Floating studio sparkles -->
+            <circle cx="38" cy="48" r="5" fill="#A8E6CF" opacity="0.8">
+              <animate attributeName="cy" values="48;38;48" dur="3.4s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="182" cy="64" r="4" fill="#FF725E" opacity="0.85">
+              <animate attributeName="cy" values="64;74;64" dur="2.9s" repeatCount="indefinite" />
+            </circle>
+            <!-- Hair back -->
+            <path
+              d="M58 115 C58 55, 162 55, 162 115 L170 185 C170 198, 152 204, 145 190 L145 135 L75 135 L75 190 C68 204, 50 198, 50 185 Z"
+              fill="#2c2529" />
+            <!-- Shoulders / Sweater -->
+            <path d="M40 260 C44 205, 75 188, 110 188 C145 188, 176 205, 180 260 Z" fill="#FF725E" />
+            <path d="M88 188 Q110 206 132 188" fill="none" stroke="#202124" stroke-width="4" stroke-linecap="round" />
+            <!-- Neck -->
+            <rect x="97" y="162" width="26" height="30" rx="10" fill="#F2C6B4" />
+            <!-- Face -->
+            <ellipse cx="110" cy="122" rx="42" ry="48" fill="#F7D3C4" />
+            <!-- Blush -->
+            <ellipse cx="84" cy="134" rx="7" ry="4" fill="#FF725E" opacity="0.35" />
+            <ellipse cx="136" cy="134" rx="7" ry="4" fill="#FF725E" opacity="0.35" />
+            <!-- Eyes with subtle blink -->
+            <ellipse cx="93" cy="120" rx="4.5" ry="5.5" fill="#202124">
+              <animate attributeName="ry" values="5.5;5.5;0.8;5.5;5.5" keyTimes="0;0.9;0.93;0.96;1" dur="4.5s"
+                repeatCount="indefinite" />
+            </ellipse>
+            <ellipse cx="127" cy="120" rx="4.5" ry="5.5" fill="#202124">
+              <animate attributeName="ry" values="5.5;5.5;0.8;5.5;5.5" keyTimes="0;0.9;0.93;0.96;1" dur="4.5s"
+                repeatCount="indefinite" />
+            </ellipse>
+            <!-- Smile -->
+            <path d="M99 140 Q110 150 121 140" fill="none" stroke="#202124" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Bangs / Hair front -->
+            <path d="M66 105 C72 62, 148 62, 154 105 C140 88, 122 92, 110 100 C98 92, 80 88, 66 105 Z" fill="#2c2529" />
+            <!-- Mint headband -->
+            <path d="M70 92 Q110 66 150 92" fill="none" stroke="#A8E6CF" stroke-width="6" stroke-linecap="round" />
+          </svg>
+        </figure>
+        <span class="portrait-tag">Student</span>
+      </div>
+
+      <!-- 2-3 Sentence Concept Explanation -->
+      <p class="concept-note">
+        Instead of a traditional website with menus and navbars, this portfolio is
+        designed as an interactive digital art studio. Each floating object on the
+        canvas represents a different corner of my work—click any artifact to
+        explore my story, projects, milestones, and future goals.
+      </p>
+
+      <!-- Working Link to Homework 7 Website -->
+      <a class="hw7-link" href="https://[your-username].github.io/[homework-7-repo]/" target="_blank"
+        rel="noopener noreferrer">
+        <span>Visit My Homework 7 Website</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- Right Column: Unconventional Floating Object Navigation -->
+    <nav class="objects-playground" aria-label="Studio Artifacts Navigation">
+      <!-- Object 1: About -->
+      <a href="about.html" class="studio-object">
+        <div class="object-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+          </svg>
+        </div>
+        <div>
+          <span class="object-label">01 // Sketchbook</span>
+          <h2 class="object-title">About Me</h2>
+          <p class="object-desc">My background, skills, and creative toolkit.</p>
+        </div>
+        <span class="object-arrow" aria-hidden="true">Open →</span>
+      </a>
+
+      <!-- Object 2: Projects -->
+      <a href="projects.html" class="studio-object mint-accent">
+        <div class="object-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="8" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+            <path d="M13 17h8M17 13v8" />
+          </svg>
+        </div>
+        <div>
+          <span class="object-label">02 // Workbench</span>
+          <h2 class="object-title">Projects</h2>
+          <p class="object-desc">Selected builds, experiments, and coursework.</p>
+        </div>
+        <span class="object-arrow" aria-hidden="true">Open →</span>
+      </a>
+
+      <!-- Object 3: Achievements -->
+      <a href="achievements.html" class="studio-object mint-accent">
+        <div class="object-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l2.9 6.1L22 9l-5 4.8L18.2 21 12 17.6 5.8 21 7 13.8 2 9l7.1-.9L12 2z" />
+          </svg>
+        </div>
+        <div>
+          <span class="object-label">03 // Trophy Shelf</span>
+          <h2 class="object-title">Achievements</h2>
+          <p class="object-desc">Milestones, awards, and proud moments.</p>
+        </div>
+        <span class="object-arrow" aria-hidden="true">Open →</span>
+      </a>
+
+      <!-- Object 4: Aspirations -->
+      <a href="aspirations.html" class="studio-object">
+        <div class="object-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </div>
+        <div>
+          <span class="object-label">04 // Blueprint</span>
+          <h2 class="object-title">Aspirations</h2>
+          <p class="object-desc">Future goals and things I want to create.</p>
+        </div>
+        <span class="object-arrow" aria-hidden="true">Open →</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

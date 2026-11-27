@@ -1,0 +1,531 @@
+/* ==========================================================================
+   INTERACTIVE CREATIVE STUDIO - PORTFOLIO STYLESHEET
+   Palette:
+     - Deep Charcoal: #202124
+     - Warm Coral:    #FF725E
+     - Soft Mint:     #A8E6CF
+   ========================================================================== */
+
+:root {
+  --bg-charcoal: #202124;
+  --bg-surface: #282a2e;
+  --bg-surface-hover: #303338;
+  --coral: #FF725E;
+  --coral-soft: rgba(255, 114, 94, 0.14);
+  --mint: #A8E6CF;
+  --mint-soft: rgba(168, 230, 207, 0.14);
+  --text-primary: #F5F6F7;
+  --text-muted: #A9B0B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-charcoal);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle Studio Grid & Ambient Glows */
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 114, 94, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 85% 78%, rgba(168, 230, 207, 0.09) 0%, transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   HOME PAGE: ASYMMETRICAL CREATIVE STUDIO CANVAS
+   ========================================================================== */
+.studio-canvas {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Left Column: Artist Identity, Photo & Concept Note */
+.studio-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  animation: fadeUp 0.8s var(--ease-studio) both;
+}
+
+.studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--mint);
+}
+
+.studio-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 10px var(--coral);
+  animation: pulseDot 2.2s infinite ease-in-out;
+}
+
+.studio-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.studio-title .accent-coral {
+  color: var(--coral);
+}
+
+.studio-title .accent-mint {
+  color: var(--mint);
+}
+
+/* Prominent Personal Photo Frame (Asymmetrical Studio Cut) */
+.portrait-stage {
+  position: relative;
+  width: fit-content;
+  margin: 0.25rem 0;
+}
+
+.portrait-frame {
+  position: relative;
+  width: clamp(230px, 28vw, 310px);
+  aspect-ratio: 4 / 5;
+  border-radius: 28px 8px 28px 28px;
+  overflow: hidden;
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow:
+    14px 14px 0 -2px var(--coral),
+    0 24px 48px rgba(0, 0, 0, 0.45);
+  transition: transform 0.45s var(--ease-studio), box-shadow 0.45s var(--ease-studio);
+}
+
+.portrait-frame:hover {
+  transform: translate(-4px, -4px) rotate(-1deg);
+  box-shadow:
+    18px 18px 0 -2px var(--mint),
+    0 28px 54px rgba(0, 0, 0, 0.55);
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait-tag {
+  position: absolute;
+  bottom: -14px;
+  left: 18px;
+  background: var(--bg-charcoal);
+  border: 1px solid var(--mint);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Concept Explanation */
+.concept-note {
+  max-width: 52ch;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  border-left: 3px solid var(--coral);
+  padding-left: 1rem;
+}
+
+/* Homework 7 Floating Link */
+.hw7-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  padding: 0.7rem 1.25rem;
+  border-radius: 14px;
+  background: var(--coral-soft);
+  border: 1px solid rgba(255, 114, 94, 0.4);
+  color: var(--coral);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.3s var(--ease-studio), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hw7-link:hover {
+  transform: translateY(-3px);
+  background: var(--coral);
+  color: var(--bg-charcoal);
+  box-shadow: 0 10px 24px rgba(255, 114, 94, 0.28);
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: FLOATING VISUAL OBJECTS (UNCONVENTIONAL NAVIGATION)
+   ========================================================================== */
+.objects-playground {
+  position: relative;
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(170px, 1fr));
+  gap: 1.75rem;
+  align-content: center;
+}
+
+.studio-object {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition:
+    transform 0.45s var(--ease-studio),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.45s var(--ease-studio);
+  animation: floatObject 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Asymmetrical offsets & staggered float timings */
+.studio-object:nth-child(1) {
+  transform: translateY(-12px);
+  animation-delay: 0s;
+}
+.studio-object:nth-child(2) {
+  transform: translateY(22px);
+  animation-delay: -1.5s;
+}
+.studio-object:nth-child(3) {
+  transform: translateY(-4px);
+  animation-delay: -3s;
+}
+.studio-object:nth-child(4) {
+  transform: translateY(26px);
+  animation-delay: -4.5s;
+}
+
+.studio-object:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--coral);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 114, 94, 0.25);
+  z-index: 3;
+}
+
+.studio-object.mint-accent:hover {
+  border-color: var(--mint);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(168, 230, 207, 0.25);
+}
+
+.object-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--coral-soft);
+  color: var(--coral);
+  transition: transform 0.4s var(--ease-studio);
+}
+
+.studio-object.mint-accent .object-icon {
+  background: var(--mint-soft);
+  color: var(--mint);
+}
+
+.studio-object:hover .object-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.object-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.object-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.object-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.object-arrow {
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--coral);
+  transition: transform 0.3s var(--ease-studio);
+}
+
+.studio-object.mint-accent .object-arrow {
+  color: var(--mint);
+}
+
+.studio-object:hover .object-arrow {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   INTERNAL PAGES: ASYMMETRICAL STUDIO LAYOUT & FLOATING BACK-TO-HOME
+   ========================================================================== */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+  animation: fadeUp 0.7s var(--ease-studio) both;
+}
+
+/* Unconventional Floating Back-to-Home Object (No Navbar) */
+.back-to-studio {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(40, 42, 46, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 230, 207, 0.35);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s var(--ease-studio), background 0.3s ease, color 0.3s ease;
+}
+
+.back-to-studio:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: var(--mint);
+  color: var(--bg-charcoal);
+}
+
+.page-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+  margin-bottom: 0.6rem;
+}
+
+.page-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+.page-lead {
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2.75rem;
+}
+
+/* Cards & Grids */
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.studio-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 1.65rem;
+  transition: transform 0.35s var(--ease-studio), border-color 0.35s ease;
+}
+
+.studio-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 114, 94, 0.45);
+}
+
+.studio-card.mint:hover {
+  border-color: rgba(168, 230, 207, 0.45);
+}
+
+.studio-card h2,
+.studio-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.studio-card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mint);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes floatObject {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================================================== */
+@media (max-width: 920px) {
+  .studio-canvas {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.25rem 3.5rem;
+    gap: 2.5rem;
+  }
+
+  .objects-playground {
+    min-height: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .studio-object:nth-child(n) {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .objects-playground {
+    grid-template-columns: 1fr;
+  }
+
+  .back-to-studio {
+    top: auto;
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .page-shell {
+    padding: 2.5rem 1.25rem 5.5rem;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
